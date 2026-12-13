@@ -6,7 +6,7 @@ use Composer\InstalledVersions;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
-    // DoctrineBundle 2.x (PHP 8.3 with Symfony 7.4) still has the controller resolver's auto mapping on by default,
+    // DoctrineBundle 2.x (locked, with Symfony 7.4) still has the controller resolver's auto mapping on by default,
     // and it does not know the schema editor option; 3.x only accepts the former turned off and deprecates it.
     $isDoctrineBundle3 = version_compare(
         (string) InstalledVersions::getVersion('doctrine/doctrine-bundle'),

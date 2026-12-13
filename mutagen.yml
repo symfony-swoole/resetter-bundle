@@ -11,4 +11,4 @@ sync:
 
   resettableembundle:
     alpha: "."
-    beta: "docker://root@resetter-bundle-php83/srv/www"
+    beta: "docker://root@resetter-bundle-php84/srv/www"

@@ -25,24 +25,18 @@ jobs:
         grumphp-testsuite: [ 'no-analyse' ]
         grumphp-flag: [ '-no-analyse' ]
         include:
-          - php-version: '8.3'
+          - php-version: '8.4'
             extensions: [ 'redis-5.3.7' ]
             symfony-version: '7.4.*'
             symfony-deprecations-helper: 'max[indirect]=99999&baselineFile=./tests/allowed.json'
             composer-flag: '--prefer-lowest'
             grumphp-flag: '-no-analyse'
             grumphp-testsuite: 'no-analyse'
-          - php-version: '8.3'
+          - php-version: '8.4'
             extensions: [ 'redis-5.3.7' ]
             symfony-version: '7.4.*'
             symfony-deprecations-helper: 'max[direct]=0&max[indirect]=99999&baselineFile=./tests/allowed.json'
             grumphp-testsuite: 'main'
-          - php-version: '8.3'
-            extensions: [ 'redis-5.3.7' ]
-            symfony-version: '7.4.*'
-            symfony-deprecations-helper: 'max[indirect]=99999&baselineFile=./tests/allowed.json'
-            grumphp-flag: '-no-analyse'
-            grumphp-testsuite: 'no-analyse'
 
     name: "PHP: ${{ matrix.php-version }}, Symfony: ${{ matrix.symfony-version }}, GrumPHP: ${{ matrix.grumphp-testsuite }}, Composer: ${{ matrix.composer-flag }}"
 
@@ -65,11 +59,11 @@ jobs:
         if: ${{ matrix.grumphp-testsuite == 'no-analyse' }}
         run: composer config extra.symfony.require ${{ matrix.symfony-version }}
 
-      - name: Composer update # run for everything except php 8.3 or SF 7.4 locked in composer.lock
+      - name: Composer update # run for everything except the dependencies locked in composer.lock (PHP 8.4, SF 7.4)
         if: ${{ matrix.grumphp-testsuite == 'no-analyse' }}
         run: composer update ${{ matrix.composer-flag }} --prefer-dist --no-interaction
 
-      - name: Composer install # only run for locked dependencies with php 8.3 or SF 7.4 (locked in composer)
+      - name: Composer install # only run for the dependencies locked in composer.lock (PHP 8.4, SF 7.4)
         if: ${{ matrix.grumphp-testsuite == 'main' }}
         run: composer install --prefer-dist --no-interaction
 
