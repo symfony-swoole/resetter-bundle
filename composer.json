@@ -71,6 +71,7 @@
     "grumphp8.4": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.4",
     "grumphp8.4-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.4-no-analyse",
     "grumphp8.5-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.5-no-analyse",
+    "grumphp8.6-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.6-no-analyse",
     "phpcs": "phpcs --standard=phpcs.xml",
     "phpcbf": "phpcbf --standard=phpcs.xml --extensions=php --tab-width=4 -sp src tests",
     "code-style:check": "php-cs-fixer --config=./.php-cs-fixer.dist.php fix --dry-run --diff --ansi --verbose src tests",

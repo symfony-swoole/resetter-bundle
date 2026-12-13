@@ -94,7 +94,7 @@ abstract class TestCase extends KernelTestCase
         return new $class(
             static::getVarDir(),
             $options['test_case'],
-            $options['root_config'] ?? 'config.yml',
+            $options['root_config'] ?? 'configs/config.php',
             $options['environment'] ?? strtolower(static::getVarDir() . $options['test_case']),
             $options['debug'] ?? true
         );
@@ -107,7 +107,7 @@ abstract class TestCase extends KernelTestCase
      */
     protected static function createClient(
         array $server = [],
-        string $rootConfig = 'configs/config.yaml',
+        string $rootConfig = 'configs/config.php',
     ): KernelBrowser {
         static::bootTestKernel($rootConfig);
 

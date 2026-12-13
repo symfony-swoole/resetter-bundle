@@ -15,3 +15,7 @@ services:
   resetter-bundle-php85:
     volumes:
       - php_volume:/srv/www
+
+  resetter-bundle-php86:
+    volumes:
+      - php_volume:/srv/www
