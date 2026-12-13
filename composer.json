@@ -14,7 +14,7 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "php": ">=8.3",
+    "php": ">=8.4",
     "doctrine/dbal": "^4.6",
     "doctrine/doctrine-bundle": "^2.19|^3.4",
     "symfony/config": "^7.4|^8.1",
@@ -68,8 +68,7 @@
     }
   },
   "scripts": {
-    "grumphp8.3": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.3",
-    "grumphp8.3-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.3-no-analyse",
+    "grumphp8.4": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.4",
     "grumphp8.4-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.4-no-analyse",
     "grumphp8.5-no-analyse": "BOX_REQUIREMENT_CHECKER=0 grumphp run --testsuite=php8.5-no-analyse",
     "phpcs": "phpcs --standard=phpcs.xml",

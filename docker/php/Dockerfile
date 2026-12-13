@@ -1,4 +1,4 @@
-ARG PHP_TAG="8.2-fpm"
+ARG PHP_TAG="8.4-fpm"
 
 FROM php:$PHP_TAG
 

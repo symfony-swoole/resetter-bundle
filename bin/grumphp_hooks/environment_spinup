@@ -9,6 +9,6 @@ export PATH="/usr/local/bin:$PATH"
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 export BOX_REQUIREMENT_CHECKER=0
 
-if [[ -z `docker-compose ps -q resetter-bundle-php83` ]] || [[ -z `docker ps -q --no-trunc | grep $(docker-compose ps -q resetter-bundle-php83)` ]]; then
+if [[ -z `docker-compose ps -q resetter-bundle-php84` ]] || [[ -z `docker ps -q --no-trunc | grep $(docker-compose ps -q resetter-bundle-php84)` ]]; then
   docker-compose up -d
 fi
