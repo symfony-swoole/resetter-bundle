@@ -25,3 +25,20 @@ services:
     environment:
       - XDEBUG_CONFIG=idekey=PHPSTORM
       - BOX_REQUIREMENT_CHECKER=0
+
+  resetter-bundle-php86:
+    container_name: resetter-bundle-php86
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+      args:
+        # The fpm image is ZTS from PHP 8.6 on; the NTS one (8.6-nts) has no php-fpm to keep the container up.
+        PHP_TAG: 8.6-fpm
+        # No stable release of either builds on PHP 8.6 yet.
+        REDIS_VERSION: 6.4.0RC3
+        XDEBUG_VERSION: 3.6.0alpha1
+    volumes:
+      - .:/srv/www:delegated
+    environment:
+      - XDEBUG_CONFIG=idekey=PHPSTORM
+      - BOX_REQUIREMENT_CHECKER=0
